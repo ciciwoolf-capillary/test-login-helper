@@ -1,0 +1,1112 @@
+/* ===== Login Helper Panel (Content Script) ===== */
+#oe-login-helper {
+  position: fixed;
+  top: 60px;
+  right: 16px;
+  z-index: 2147483647;
+  width: 340px;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-size: 13px;
+  color: #1a1a1a;
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.15);
+  overflow: hidden;
+  transition: transform 0.2s, opacity 0.2s;
+}
+
+#oe-login-helper.collapsed {
+  width: auto;
+}
+
+#oe-login-helper.collapsed .oe-panel-body {
+  display: none;
+}
+
+/* Header */
+.oe-panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px;
+  background: #f26522;
+  color: #fff;
+  cursor: pointer;
+  user-select: none;
+}
+
+.oe-panel-header h2 {
+  font-size: 14px;
+  font-weight: 600;
+  margin: 0;
+}
+
+.oe-collapse-btn {
+  background: none;
+  border: none;
+  color: #fff;
+  font-size: 16px;
+  cursor: pointer;
+  padding: 0 2px;
+  opacity: 0.8;
+}
+
+.oe-collapse-btn:hover {
+  opacity: 1;
+}
+
+/* Body */
+.oe-panel-body {
+  padding: 0;
+  max-height: 520px;
+  overflow-y: auto;
+}
+
+/* ===== Tabs ===== */
+.oe-tabs {
+  display: flex;
+  border-bottom: 2px solid #e5e5e5;
+  background: #fafafa;
+}
+
+.oe-tab {
+  flex: 1;
+  padding: 9px 8px;
+  border: none;
+  background: none;
+  font-size: 12px;
+  font-weight: 600;
+  color: #888;
+  cursor: pointer;
+  transition: color 0.2s;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -2px;
+}
+
+.oe-tab:hover {
+  color: #555;
+}
+
+.oe-tab.active {
+  color: #f26522;
+  border-bottom-color: #f26522;
+}
+
+/* Tab content */
+.oe-tab-content {
+  display: none;
+  padding: 12px 14px;
+}
+
+.oe-tab-content.active {
+  display: block;
+}
+
+/* ===== Fields ===== */
+.oe-field {
+  margin-bottom: 10px;
+}
+
+.oe-field label {
+  display: block;
+  font-size: 11px;
+  font-weight: 600;
+  color: #888;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+  margin-bottom: 3px;
+}
+
+.oe-field select,
+.oe-field input {
+  width: 100%;
+  padding: 7px 8px;
+  border: 1px solid #d0d0d0;
+  border-radius: 5px;
+  font-size: 13px;
+  background: #fafafa;
+}
+
+.oe-field select:focus,
+.oe-field input:focus {
+  outline: none;
+  border-color: #f26522;
+  background: #fff;
+}
+
+.oe-input-group {
+  display: flex;
+  gap: 6px;
+}
+
+.oe-input-group input {
+  flex: 1;
+}
+
+.oe-btn-icon {
+  padding: 6px 10px;
+  border: 1px solid #d0d0d0;
+  border-radius: 5px;
+  background: #fafafa;
+  cursor: pointer;
+  font-size: 11px;
+  font-weight: 600;
+  flex-shrink: 0;
+  transition: background 0.15s;
+}
+
+.oe-btn-icon:hover {
+  background: #eee;
+}
+
+/* ===== Search ===== */
+.oe-search-wrap {
+  position: relative;
+}
+
+.oe-search-wrap input {
+  padding-left: 28px;
+}
+
+.oe-search-icon {
+  position: absolute;
+  left: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #aaa;
+  font-size: 14px;
+  pointer-events: none;
+}
+
+/* ===== User Count ===== */
+.oe-user-count {
+  font-size: 11px;
+  color: #888;
+  padding: 6px 10px 2px;
+  font-weight: 600;
+}
+
+.oe-user-count-inline {
+  font-size: 10px;
+  color: #aaa;
+  font-weight: 400;
+  margin-left: 4px;
+}
+
+/* ===== User Detail Card ===== */
+.oe-user-detail-card {
+  border: 1px solid #eee;
+  border-radius: 5px;
+  padding: 8px 10px;
+  margin-top: 6px;
+  background: #fef6f0;
+}
+
+.oe-user-detail-info {
+  margin-bottom: 8px;
+}
+
+/* ===== User List (favorites only now) ===== */
+.oe-fav-list {
+  max-height: 300px;
+  overflow-y: auto;
+  border: 1px solid #eee;
+  border-radius: 5px;
+  margin-top: 8px;
+}
+
+.oe-user-item,
+.oe-fav-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 10px;
+  border-bottom: 1px solid #f0f0f0;
+  transition: background 0.15s;
+  gap: 6px;
+}
+
+/* Favorite rows stack a main row (user info + actions) on top of a full-width note row. */
+.oe-fav-item {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 4px;
+}
+
+.oe-fav-item-main {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  min-width: 0;
+}
+
+.oe-user-item:last-child,
+.oe-fav-item:last-child {
+  border-bottom: none;
+}
+
+.oe-user-item:hover,
+.oe-fav-item:hover {
+  background: #fef6f0;
+}
+
+.oe-user-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.oe-user-name {
+  font-weight: 600;
+  font-size: 12px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.oe-user-email {
+  font-size: 11px;
+  color: #555;
+  font-family: monospace;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.oe-user-efid {
+  font-size: 10px;
+  color: #aaa;
+  font-family: monospace;
+}
+
+/* ===== Favorites: per-row note ===== */
+.oe-fav-note {
+  margin-top: 4px;
+}
+
+.oe-fav-note-display {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+}
+
+.oe-fav-note-text {
+  font-size: 11px;
+  font-style: italic;
+  color: #666;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  flex: 1;
+  min-width: 0;
+}
+
+.oe-btn-note-edit {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  font-size: 12px;
+  color: #999;
+  padding: 0 2px;
+  flex-shrink: 0;
+}
+
+.oe-btn-note-edit:hover {
+  color: #f37021;
+}
+
+.oe-btn-add-note {
+  background: transparent;
+  border: 1px dashed #ccc;
+  border-radius: 4px;
+  color: #888;
+  font-size: 10px;
+  cursor: pointer;
+  padding: 2px 6px;
+}
+
+.oe-btn-add-note:hover {
+  border-color: #f37021;
+  color: #f37021;
+}
+
+.oe-fav-note-edit-row {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+}
+
+.oe-fav-note-input {
+  flex: 1;
+  min-width: 0;
+  font-size: 11px;
+  padding: 3px 6px;
+  border: 1px solid #ccc;
+  border-radius: 3px;
+  font-family: inherit;
+}
+
+.oe-fav-note-input:focus {
+  outline: none;
+  border-color: #f37021;
+}
+
+.oe-btn-save-note,
+.oe-btn-cancel-note {
+  padding: 3px 8px;
+  font-size: 10px;
+}
+
+.oe-btn-save-note {
+  background: #f37021;
+  color: #fff;
+}
+
+.oe-btn-save-note:hover {
+  background: #d85d15;
+}
+
+.oe-btn-cancel-note {
+  background: #eee;
+  color: #555;
+}
+
+.oe-btn-cancel-note:hover {
+  background: #ddd;
+}
+
+.oe-user-actions {
+  display: flex;
+  gap: 4px;
+  flex-shrink: 0;
+  align-items: center;
+}
+
+/* ===== Buttons ===== */
+.oe-btn {
+  padding: 4px 10px;
+  border: none;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.oe-btn-copy {
+  background: #e8e8e8;
+  color: #333;
+}
+
+.oe-btn-copy:hover {
+  background: #d0d0d0;
+}
+
+.oe-btn-copied {
+  background: #e6f7e6 !important;
+  color: #276727 !important;
+}
+
+.oe-btn-login {
+  background: #f26522;
+  color: #fff;
+}
+
+.oe-btn-login:hover {
+  background: #d9551a;
+}
+
+.oe-btn-save {
+  width: 100%;
+  padding: 9px;
+  background: #f26522;
+  color: #fff;
+  font-size: 13px;
+  margin-top: 4px;
+}
+
+.oe-btn-save:hover {
+  background: #d9551a;
+}
+
+.oe-btn-star {
+  background: none;
+  border: none;
+  font-size: 16px;
+  cursor: pointer;
+  padding: 2px;
+  color: #ccc;
+  transition: color 0.15s;
+}
+
+.oe-btn-star.favorited {
+  color: #f5a623;
+}
+
+.oe-btn-star:hover {
+  color: #f5a623;
+}
+
+.oe-btn-remove {
+  background: none;
+  border: none;
+  font-size: 18px;
+  cursor: pointer;
+  color: #ccc;
+  padding: 0 4px;
+  transition: color 0.15s;
+}
+
+.oe-btn-remove:hover {
+  color: #e53e3e;
+}
+
+/* ===== Favorites ===== */
+.oe-fav-group {
+  font-size: 11px;
+  font-weight: 700;
+  color: #888;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  padding: 8px 10px 4px;
+  background: #f9f9f9;
+  border-bottom: 1px solid #eee;
+}
+
+/* ===== Settings ===== */
+.oe-source-fields {
+  transition: opacity 0.2s;
+}
+
+.oe-hidden {
+  display: none !important;
+}
+
+.oe-status {
+  margin-top: 8px;
+  padding: 8px 10px;
+  border-radius: 5px;
+  font-size: 12px;
+  text-align: center;
+}
+
+.oe-status-success {
+  background: #e6f7e6;
+  color: #276727;
+}
+
+.oe-status-error {
+  background: #fde8e8;
+  color: #9b1c1c;
+}
+
+/* ===== Active Sources Badges ===== */
+.oe-active-sources {
+  padding: 0 0 8px;
+}
+
+.oe-source-badges {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.oe-source-badge {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 12px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.oe-source-on {
+  background: #e6f7e6;
+  color: #276727;
+  border: 1px solid #68d391;
+}
+
+.oe-source-none {
+  background: #fef3cd;
+  color: #856404;
+  font-size: 11px;
+  padding: 8px 10px;
+  border-radius: 5px;
+  text-align: center;
+}
+
+/* ===== Source Sections ===== */
+.oe-source-section {
+  border: 1px solid #e5e5e5;
+  border-radius: 6px;
+  padding: 10px 12px;
+  margin-bottom: 10px;
+}
+
+.oe-source-header {
+  font-size: 12px;
+  font-weight: 700;
+  color: #555;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+  margin-bottom: 8px;
+  padding-bottom: 4px;
+  border-bottom: 1px solid #eee;
+}
+
+.oe-env-badge {
+  display: inline-block;
+  font-size: 10px;
+  font-weight: 600;
+  color: #fff;
+  background: #e87722;
+  border-radius: 3px;
+  padding: 1px 5px;
+  margin-left: 6px;
+  text-transform: none;
+  letter-spacing: 0;
+  vertical-align: middle;
+}
+
+/* ===== CSV Fields ===== */
+.oe-csv-sources {
+  border: 1px solid #eee;
+  border-radius: 5px;
+  max-height: 140px;
+  overflow-y: auto;
+}
+
+.oe-csv-empty {
+  padding: 12px 10px;
+  text-align: center;
+  font-size: 11px;
+  color: #999;
+}
+
+.oe-csv-total {
+  font-size: 11px;
+  font-weight: 600;
+  color: #666;
+  padding: 6px 10px 4px;
+  background: #f9f9f9;
+  border-bottom: 1px solid #eee;
+}
+
+.oe-csv-source-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 10px;
+  border-bottom: 1px solid #f5f5f5;
+}
+
+.oe-csv-source-item:last-child {
+  border-bottom: none;
+}
+
+.oe-csv-source-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.oe-csv-source-name {
+  font-size: 12px;
+  font-weight: 500;
+  display: block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.oe-csv-source-count {
+  font-size: 10px;
+  color: #999;
+}
+
+.oe-csv-add-section {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid #eee;
+}
+
+.oe-btn-clear-csv {
+  width: 100%;
+  padding: 7px;
+  border: 1px solid #ddd;
+  border-radius: 5px;
+  background: #fff;
+  color: #999;
+  font-size: 11px;
+  cursor: pointer;
+  margin-top: 8px;
+  transition: all 0.15s;
+}
+
+.oe-btn-clear-csv:hover {
+  border-color: #e53e3e;
+  color: #e53e3e;
+}
+
+.oe-csv-status {
+  margin-top: 8px;
+  padding: 8px 10px;
+  border-radius: 5px;
+  font-size: 12px;
+  text-align: center;
+}
+
+.oe-csv-status-success {
+  background: #e6f7e6;
+  color: #276727;
+}
+
+.oe-csv-status-error {
+  background: #fde8e8;
+  color: #9b1c1c;
+}
+
+.oe-csv-status-info {
+  background: #e8f0fe;
+  color: #1a56db;
+}
+
+#oe-csv-upload {
+  font-size: 12px;
+  padding: 4px 0;
+}
+
+/* ===== Loading / Error / Empty ===== */
+.oe-loading,
+.oe-error,
+.oe-empty {
+  text-align: center;
+  padding: 16px 8px;
+  font-size: 12px;
+  color: #999;
+}
+
+.oe-error {
+  color: #e53e3e;
+}
+
+/* ===== Post-Login Details Panel ===== */
+#oe-user-details {
+  position: fixed;
+  bottom: 16px;
+  right: 16px;
+  z-index: 2147483647;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-size: 13px;
+}
+
+.oe-details-toggle {
+  padding: 8px 14px;
+  background: #f26522;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.15);
+}
+
+.oe-details-toggle:hover {
+  background: #d9551a;
+}
+
+.oe-details-panel {
+  display: none;
+  width: 340px;
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.15);
+  overflow: hidden;
+  margin-bottom: 8px;
+}
+
+.oe-details-panel.open {
+  display: block;
+}
+
+.oe-details-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 14px;
+  background: #f26522;
+  color: #fff;
+}
+
+.oe-details-header h3 {
+  font-size: 13px;
+  font-weight: 600;
+  margin: 0;
+}
+
+.oe-details-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.oe-details-refresh {
+  background: none;
+  border: none;
+  color: #fff;
+  font-size: 16px;
+  cursor: pointer;
+  opacity: 0.8;
+}
+
+.oe-details-refresh:hover {
+  opacity: 1;
+}
+
+.oe-details-close {
+  background: none;
+  border: none;
+  color: #fff;
+  font-size: 18px;
+  cursor: pointer;
+  opacity: 0.8;
+}
+
+.oe-details-body {
+  padding: 12px 14px;
+  max-height: 300px;
+  overflow-y: auto;
+}
+
+.oe-details-footer {
+  padding: 8px 14px 12px;
+  border-top: 1px solid #eee;
+}
+
+.oe-detail-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 0;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.oe-detail-row:last-child {
+  border-bottom: none;
+}
+
+.oe-detail-label {
+  font-size: 11px;
+  font-weight: 600;
+  color: #888;
+  text-transform: uppercase;
+  min-width: 70px;
+}
+
+.oe-detail-value {
+  flex: 1;
+  font-family: monospace;
+  font-size: 11px;
+  color: #333;
+  word-break: break-all;
+  margin: 0 8px;
+  max-width: 180px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.oe-copy-btn {
+  padding: 3px 8px;
+  border: 1px solid #d0d0d0;
+  border-radius: 4px;
+  background: #fafafa;
+  font-size: 11px;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background 0.15s;
+}
+
+.oe-copy-btn:hover {
+  background: #eee;
+}
+
+.oe-copy-btn.copied {
+  background: #e6f7e6;
+  border-color: #68d391;
+  color: #276727;
+}
+
+/* ===== QR Button ===== */
+.oe-btn-qr {
+  background: #4a5568;
+  color: #fff;
+}
+
+.oe-btn-qr:hover {
+  background: #2d3748;
+}
+
+/* ===== QR Modal ===== */
+.oe-qr-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483647;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+.oe-qr-overlay.oe-hidden {
+  display: none !important;
+}
+
+.oe-qr-modal {
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
+  overflow: hidden;
+  width: 280px;
+}
+
+.oe-qr-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px;
+  background: #4a5568;
+  color: #fff;
+}
+
+.oe-qr-header h3 {
+  font-size: 13px;
+  font-weight: 600;
+  margin: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.oe-qr-close {
+  background: none;
+  border: none;
+  color: #fff;
+  font-size: 18px;
+  cursor: pointer;
+  opacity: 0.8;
+  flex-shrink: 0;
+}
+
+.oe-qr-close:hover {
+  opacity: 1;
+}
+
+.oe-qr-body {
+  padding: 20px;
+  text-align: center;
+}
+
+#oe-qr-canvas {
+  display: inline-block;
+  margin-bottom: 12px;
+}
+
+#oe-qr-canvas img,
+#oe-qr-canvas canvas {
+  display: block;
+  margin: 0 auto;
+}
+
+.oe-qr-email {
+  font-family: monospace;
+  font-size: 12px;
+  color: #333;
+  word-break: break-all;
+  margin-bottom: 8px;
+  padding: 6px 8px;
+  background: #f5f5f5;
+  border-radius: 4px;
+}
+
+.oe-qr-hint {
+  font-size: 11px;
+  color: #888;
+  line-height: 1.4;
+}
+
+/* ===== Username Direct Entry ===== */
+.oe-divider {
+  display: flex;
+  align-items: center;
+  margin: 12px 0;
+}
+
+.oe-divider::before,
+.oe-divider::after {
+  content: '';
+  flex: 1;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.oe-divider span {
+  padding: 0 10px;
+  font-size: 11px;
+  color: #888;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.oe-username-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.oe-username-action-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.oe-username-action-row .oe-btn-login-username {
+  flex: 1;
+}
+
+.oe-username-hint {
+  font-size: 12px;
+  color: #666;
+  line-height: 1.4;
+}
+
+.oe-btn-login-username {
+  width: 100%;
+  padding: 10px;
+  background: #1a1a1a;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  border-radius: 6px;
+  cursor: pointer;
+  border: none;
+}
+
+.oe-btn-login-username:hover {
+  background: #333;
+}
+
+.oe-btn-reset {
+  width: 100%;
+  padding: 10px;
+  background: #1a1a1a;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  border-radius: 6px;
+  cursor: pointer;
+  border: none;
+}
+
+.oe-btn-reset:hover {
+  background: #333;
+}
+
+/* ===== Force Logout ===== */
+.oe-btn-force-logout {
+  width: 100%;
+  padding: 10px;
+  background: #c53030;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  border-radius: 6px;
+  cursor: pointer;
+  border: none;
+  margin-top: 4px;
+}
+
+.oe-btn-force-logout:hover {
+  background: #9b2c2c;
+}
+
+.oe-btn-force-logout:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* ===== Filter by Feature ===== */
+.oe-filter-section {
+  margin-bottom: 10px;
+  border: 1px solid #eee;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.oe-filter-toggle {
+  padding: 8px 10px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #555;
+  cursor: pointer;
+  background: #fafafa;
+  user-select: none;
+}
+
+.oe-filter-toggle:hover {
+  background: #f0f0f0;
+  color: #333;
+}
+
+.oe-filter-body {
+  padding: 8px 10px 10px;
+  border-top: 1px solid #eee;
+}
+
+.oe-btn-filter {
+  width: 100%;
+  padding: 8px;
+  background: #f26522;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  margin-top: 6px;
+}
+
+.oe-btn-filter:hover {
+  background: #d9551a;
+}
+
+.oe-btn-filter:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.oe-btn-clear-filter {
+  width: 100%;
+  padding: 7px;
+  background: none;
+  color: #888;
+  font-size: 11px;
+  font-weight: 600;
+  border: 1px solid #ddd;
+  border-radius: 5px;
+  cursor: pointer;
+  margin-top: 4px;
+}
+
+.oe-btn-clear-filter:hover {
+  background: #f5f5f5;
+  color: #555;
+}
+
+.oe-filter-status {
+  font-size: 11px;
+  color: #666;
+  margin-top: 6px;
+  line-height: 1.4;
+}

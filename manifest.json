@@ -1,0 +1,50 @@
+{
+  "manifest_version": 3,
+  "name": "Optum Engage – Test Login Helper",
+  "version": "2.2.2",
+  "description": "Quickly log in as test users on Optum Engage environments using CSV files or Sanity CMS.",
+  "permissions": ["storage", "activeTab", "scripting", "clipboardWrite", "cookies"],
+  "host_permissions": [
+    "https://stage.optumengage.com/*",
+    "https://1126.rallyengage.com/*",
+    "https://*.vercel.app/*",
+    "https://nonprod.identity.healthsafe-id.com/*",
+    "https://*.api.sanity.io/*",
+    "https://healthcare.optum.local:8080/*"
+  ],
+  "action": {
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "background": {
+    "service_worker": "background/service-worker.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://stage.optumengage.com/*",
+        "https://1126.rallyengage.com/*",
+        "https://*.vercel.app/*",
+        "https://nonprod.identity.healthsafe-id.com/*",
+        "https://healthcare.optum.local:8080/*"
+      ],
+      "js": ["lib/qrcode.min.js", "shared/storage.js", "shared/csvClient.js", "shared/sanityClient.js", "shared/databricksClient.js", "shared/dataProvider.js", "content/formFiller.js", "content/panel.js"],
+      "css": ["content/panel.css"],
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["lib/qrcode.min.js"],
+      "matches": ["<all_urls>"]
+    }
+  ],
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}

@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=400">
+  <title>Optum Engage – Test Login Helper</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="popup">
+    <header class="popup-header">
+      <h1>Test Login Helper</h1>
+      <span class="version">v2.0</span>
+    </header>
+
+    <!-- Tabs -->
+    <nav class="tabs">
+      <button class="tab active" data-tab="settings">Settings</button>
+      <button class="tab" data-tab="favorites">Favorites</button>
+    </nav>
+
+    <!-- Settings Tab -->
+    <section id="tab-settings" class="tab-content active">
+      <div class="field">
+        <label for="data-source">Data Source</label>
+        <select id="data-source">
+          <option value="sanity">Sanity CMS</option>
+          <option value="databricks">Databricks</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="environment">Environment</label>
+        <select id="environment">
+          <option value="stage-2026">stage-2026</option>
+        </select>
+      </div>
+
+      <!-- Sanity fields -->
+      <div id="sanity-fields" class="source-fields">
+        <div class="field">
+          <label for="sanity-api-key">Sanity API Key</label>
+          <div class="input-group">
+            <input type="password" id="sanity-api-key" placeholder="Enter Sanity API token">
+            <button class="btn-icon" id="toggle-sanity-key" title="Show/hide key">👁</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Databricks fields -->
+      <div id="databricks-fields" class="source-fields hidden">
+        <div class="field">
+          <label for="databricks-api-key">Databricks API Key</label>
+          <div class="input-group">
+            <input type="password" id="databricks-api-key" placeholder="Enter Databricks token">
+            <button class="btn-icon" id="toggle-databricks-key" title="Show/hide key">👁</button>
+          </div>
+        </div>
+        <div class="field">
+          <label for="databricks-url">Workspace URL</label>
+          <input type="url" id="databricks-url" placeholder="https://workspace.cloud.databricks.com">
+        </div>
+      </div>
+
+      <button class="btn-primary" id="save-settings">Save Settings</button>
+      <div id="settings-status" class="status-msg hidden"></div>
+    </section>
+
+    <!-- Favorites Tab -->
+    <section id="tab-favorites" class="tab-content">
+      <div id="favorites-list" class="favorites-list">
+        <p class="empty-state">No favorites saved yet.</p>
+      </div>
+
+      <!-- QR Code Modal -->
+      <div id="qr-modal" class="modal hidden">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h3>QR Code</h3>
+            <button class="btn-icon modal-close" id="qr-close">&times;</button>
+          </div>
+          <div id="qr-canvas-wrap" class="qr-wrap"></div>
+          <p id="qr-email" class="qr-email"></p>
+          <p class="qr-hint">Scan with phone camera to copy email</p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script src="../lib/qrcode.min.js"></script>
+  <script src="../shared/storage.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
